@@ -11,6 +11,12 @@ module GustoEmbedded
         extend T::Sig
         include Crystalline::MetadataFields
 
+        # Account nickname
+        field(
+          :name,
+          ::String,
+          {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("name"), required: true}}
+        )
         # Type of bank account
         field(
           :account_type,
@@ -65,12 +71,6 @@ module GustoEmbedded
             }
           }
         )
-        # Account nickname
-        field(
-          :name,
-          Crystalline::Nilable.new(::String),
-          {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("name")}}
-        )
         # Split amount in percentage or CENTS (`null` for remainder account)
         field(
           :split_amount,
@@ -80,35 +80,35 @@ module GustoEmbedded
 
         sig {
           params(
+            name: ::String,
             account_type: Models::Operations::AccountType,
             routing_number: ::String,
             account_number: ::String,
             type: Models::Operations::PostV1CompaniesCompanyIdPeopleBatchesType,
             split_by: Models::Operations::PostV1CompaniesCompanyIdPeopleBatchesSplitBy,
-            name: T.nilable(::String),
             split_amount: T.nilable(::String)
           )
             .void
         }
-        def initialize(account_type:, routing_number:, account_number:, type:, split_by:, name: nil, split_amount: nil)
+        def initialize(name:, account_type:, routing_number:, account_number:, type:, split_by:, split_amount: nil)
+          @name = name
           @account_type = account_type
           @routing_number = routing_number
           @account_number = account_number
           @type = type
           @split_by = split_by
-          @name = name
           @split_amount = split_amount
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
         def ==(other)
           return false unless other.is_a?(self.class)
+          return false unless @name == other.name
           return false unless @account_type == other.account_type
           return false unless @routing_number == other.routing_number
           return false unless @account_number == other.account_number
           return false unless @type == other.type
           return false unless @split_by == other.split_by
-          return false unless @name == other.name
           return false unless @split_amount == other.split_amount
           true
         end

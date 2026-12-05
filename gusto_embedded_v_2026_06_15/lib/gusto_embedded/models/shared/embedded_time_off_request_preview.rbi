@@ -20,4 +20,6 @@ class GustoEmbedded::Models::Shared::EmbeddedTimeOffRequestPreview
   def balance_hours=(str_); end
   def remaining_balance_hours(); end
   def remaining_balance_hours=(str_); end
+  def negative_balance_limit_hours(); end
+  def negative_balance_limit_hours=(str_); end
 end
