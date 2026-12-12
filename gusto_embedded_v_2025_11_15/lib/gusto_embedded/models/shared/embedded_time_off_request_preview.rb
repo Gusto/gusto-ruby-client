@@ -47,6 +47,12 @@ module GustoEmbedded
           Crystalline::Nilable.new(::String),
           {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("remaining_balance_hours"), required: true}}
         )
+        # How far below zero, in whole hours, the employee may request time off from this policy. For example, 8 means the balance may go down to -8 hours. Null when no limit applies, including when the policy does not allow a negative balance, for unlimited policies, and when the limit is not yet enforced for the company.
+        field(
+          :negative_balance_limit_hours,
+          Crystalline::Nilable.new(::Integer),
+          {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("negative_balance_limit_hours")}}
+        )
 
         sig {
           params(
@@ -55,7 +61,8 @@ module GustoEmbedded
             allow_negative_balance: T::Boolean,
             unlimited: T::Boolean,
             balance_hours: T.nilable(::String),
-            remaining_balance_hours: T.nilable(::String)
+            remaining_balance_hours: T.nilable(::String),
+            negative_balance_limit_hours: T.nilable(::Integer)
           )
             .void
         }
@@ -65,7 +72,8 @@ module GustoEmbedded
           allow_negative_balance:,
           unlimited:,
           balance_hours: nil,
-          remaining_balance_hours: nil
+          remaining_balance_hours: nil,
+          negative_balance_limit_hours: nil
         )
           @this_request_hours = this_request_hours
           @other_requested_hours = other_requested_hours
@@ -73,6 +81,7 @@ module GustoEmbedded
           @unlimited = unlimited
           @balance_hours = balance_hours
           @remaining_balance_hours = remaining_balance_hours
+          @negative_balance_limit_hours = negative_balance_limit_hours
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -84,6 +93,7 @@ module GustoEmbedded
           return false unless @unlimited == other.unlimited
           return false unless @balance_hours == other.balance_hours
           return false unless @remaining_balance_hours == other.remaining_balance_hours
+          return false unless @negative_balance_limit_hours == other.negative_balance_limit_hours
           true
         end
       end
