@@ -6,6 +6,12 @@ class GustoEmbedded::Models::Operations::BankAccounts
 end
 
 class GustoEmbedded::Models::Operations::BankAccounts
+  def name
+  end
+
+  def name=(str_)
+  end
+
   def account_type
   end
 
@@ -34,12 +40,6 @@ class GustoEmbedded::Models::Operations::BankAccounts
   end
 
   def split_by=(str_)
-  end
-
-  def name
-  end
-
-  def name=(str_)
   end
 
   def split_amount
