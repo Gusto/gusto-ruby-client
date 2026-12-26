@@ -14,20 +14,20 @@ module GustoEmbedded
 
         # The date when the employee was hired or rehired for the job.
         field :hire_date, ::String, { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('hire_date'), required: true } }
-        # The job title.
-        field :title, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('title'), required: true } }
         # Whether the employee owns at least 2% of the company.
         field :two_percent_shareholder, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('two_percent_shareholder') } }
+        # The job title.
+        field :title, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('title') } }
         # Whether this job is eligible for workers' compensation coverage in the state of Washington (WA).
         field :state_wc_covered, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('state_wc_covered') } }
         # The risk class code for workers' compensation in Washington state. Please visit [Washington state's Risk Class page](https://www.lni.wa.gov/insurance/rates-risk-classes/risk-classes-for-workers-compensation/risk-class-lookup#/) to learn more.
         field :state_wc_class_code, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('state_wc_class_code') } }
 
-        sig { params(hire_date: ::String, title: T.nilable(::String), two_percent_shareholder: T.nilable(T::Boolean), state_wc_covered: T.nilable(T::Boolean), state_wc_class_code: T.nilable(::String)).void }
-        def initialize(hire_date:, title: nil, two_percent_shareholder: nil, state_wc_covered: nil, state_wc_class_code: nil)
+        sig { params(hire_date: ::String, two_percent_shareholder: T.nilable(T::Boolean), title: T.nilable(::String), state_wc_covered: T.nilable(T::Boolean), state_wc_class_code: T.nilable(::String)).void }
+        def initialize(hire_date:, two_percent_shareholder: nil, title: nil, state_wc_covered: nil, state_wc_class_code: nil)
           @hire_date = hire_date
-          @title = title
           @two_percent_shareholder = two_percent_shareholder
+          @title = title
           @state_wc_covered = state_wc_covered
           @state_wc_class_code = state_wc_class_code
         end
@@ -36,8 +36,8 @@ module GustoEmbedded
         def ==(other)
           return false unless other.is_a? self.class
           return false unless @hire_date == other.hire_date
-          return false unless @title == other.title
           return false unless @two_percent_shareholder == other.two_percent_shareholder
+          return false unless @title == other.title
           return false unless @state_wc_covered == other.state_wc_covered
           return false unless @state_wc_class_code == other.state_wc_class_code
           true

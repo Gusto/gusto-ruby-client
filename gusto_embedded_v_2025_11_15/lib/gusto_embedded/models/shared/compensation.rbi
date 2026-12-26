@@ -48,12 +48,6 @@ class GustoEmbedded::Models::Shared::Compensation
   def flsa_status=(str_)
   end
 
-  def title
-  end
-
-  def title=(str_)
-  end
-
   def effective_date
   end
 
@@ -70,5 +64,11 @@ class GustoEmbedded::Models::Shared::Compensation
   end
 
   def minimum_wages=(str_)
+  end
+
+  def title
+  end
+
+  def title=(str_)
   end
 end

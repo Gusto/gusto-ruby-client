@@ -6,16 +6,16 @@ class GustoEmbedded::Models::Operations::PostV1CompaniesCompanyIdPeopleBatchesJo
 end
 
 class GustoEmbedded::Models::Operations::PostV1CompaniesCompanyIdPeopleBatchesJob
-  def title
-  end
-
-  def title=(str_)
-  end
-
   def hire_date
   end
 
   def hire_date=(str_)
+  end
+
+  def title
+  end
+
+  def title=(str_)
   end
 
   def two_percent_shareholder

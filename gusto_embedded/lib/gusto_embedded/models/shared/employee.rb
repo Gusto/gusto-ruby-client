@@ -34,7 +34,7 @@ module GustoEmbedded
         field :eligible_paid_time_off, Crystalline::Nilable.new(Crystalline::Array.new(Models::Shared::PaidTimeOff)), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('eligible_paid_time_off') } }
 
         field :terminations, Crystalline::Nilable.new(Crystalline::Array.new(Models::Shared::Termination)), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('terminations') } }
-
+        # The employee's garnishments, including child support. Only returned when the `garnishments:read` scope is included.
         field :garnishments, Crystalline::Nilable.new(Crystalline::Array.new(Models::Shared::Garnishment)), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('garnishments') } }
         # Custom fields are only included for the employee if the include param has the custom_fields value set
         field :custom_fields, Crystalline::Nilable.new(Crystalline::Array.new(Models::Shared::EmployeeCustomField)), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('custom_fields') } }

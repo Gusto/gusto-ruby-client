@@ -36,4 +36,6 @@ class GustoEmbedded::Models::Shared::AchTransaction
   def recipient_type=(str_); end
   def error_code(); end
   def error_code=(str_); end
+  def ach_trace_identifier(); end
+  def ach_trace_identifier=(str_); end
 end

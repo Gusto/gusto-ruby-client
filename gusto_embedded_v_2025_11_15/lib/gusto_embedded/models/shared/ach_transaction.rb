@@ -101,11 +101,11 @@ module GustoEmbedded
         # The type of recipient associated with the ACH transaction
         field(
           :recipient_type,
-          Crystalline::Nilable.new(Models::Shared::AchTransactionRecipientType),
+          Crystalline::Nilable.new(Models::Shared::RecipientType),
           {
             'format_json': {
               'letter_case': ::GustoEmbedded::Utils.field_name("recipient_type"),
-              'decoder': ::GustoEmbedded::Utils.open_enum_from_string(Models::Shared::AchTransactionRecipientType, true)
+              'decoder': ::GustoEmbedded::Utils.open_enum_from_string(Models::Shared::RecipientType, true)
             }
           }
         )
@@ -114,6 +114,12 @@ module GustoEmbedded
           :error_code,
           Crystalline::Nilable.new(::String),
           {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("error_code")}}
+        )
+        # The ACH trace number of the transaction, which can be used to reconcile it against bank records.
+        field(
+          :ach_trace_identifier,
+          Crystalline::Nilable.new(::String),
+          {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("ach_trace_identifier")}}
         )
 
         sig {
@@ -130,8 +136,9 @@ module GustoEmbedded
             payment_date: T.nilable(::String),
             amount: T.nilable(::String),
             description: T.nilable(::String),
-            recipient_type: T.nilable(Models::Shared::AchTransactionRecipientType),
-            error_code: T.nilable(::String)
+            recipient_type: T.nilable(Models::Shared::RecipientType),
+            error_code: T.nilable(::String),
+            ach_trace_identifier: T.nilable(::String)
           )
             .void
         }
@@ -149,7 +156,8 @@ module GustoEmbedded
           amount: nil,
           description: nil,
           recipient_type: nil,
-          error_code: nil
+          error_code: nil,
+          ach_trace_identifier: nil
         )
           @uuid = uuid
           @company_uuid = company_uuid
@@ -165,6 +173,7 @@ module GustoEmbedded
           @description = description
           @recipient_type = recipient_type
           @error_code = error_code
+          @ach_trace_identifier = ach_trace_identifier
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -184,6 +193,7 @@ module GustoEmbedded
           return false unless @description == other.description
           return false unless @recipient_type == other.recipient_type
           return false unless @error_code == other.error_code
+          return false unless @ach_trace_identifier == other.ach_trace_identifier
           true
         end
       end

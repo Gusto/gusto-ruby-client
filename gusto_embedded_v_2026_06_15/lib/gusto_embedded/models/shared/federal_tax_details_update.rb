@@ -38,15 +38,18 @@ module GustoEmbedded
         field :filing_form, Crystalline::Nilable.new(Models::Shared::FederalTaxDetailsUpdateFilingForm), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('filing_form'), 'decoder': ::GustoEmbedded::Utils.enum_from_string(Models::Shared::FederalTaxDetailsUpdateFilingForm, true) } }
         # Whether the company is taxed as an S-Corporation
         field :taxable_as_scorp, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('taxable_as_scorp') } }
+        # The company's SSA Employer Signature PIN, in the format `S-123456-7`. Can only be set after the company has finished onboarding. Omit to leave the stored PIN unchanged.
+        field :ssa_employer_pin, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('ssa_employer_pin') } }
 
-        sig { params(version: ::String, legal_name: T.nilable(::String), ein: T.nilable(::String), tax_payer_type: T.nilable(Models::Shared::FederalTaxDetailsUpdateTaxPayerType), filing_form: T.nilable(Models::Shared::FederalTaxDetailsUpdateFilingForm), taxable_as_scorp: T.nilable(T::Boolean)).void }
-        def initialize(version:, legal_name: nil, ein: nil, tax_payer_type: nil, filing_form: nil, taxable_as_scorp: nil)
+        sig { params(version: ::String, legal_name: T.nilable(::String), ein: T.nilable(::String), tax_payer_type: T.nilable(Models::Shared::FederalTaxDetailsUpdateTaxPayerType), filing_form: T.nilable(Models::Shared::FederalTaxDetailsUpdateFilingForm), taxable_as_scorp: T.nilable(T::Boolean), ssa_employer_pin: T.nilable(::String)).void }
+        def initialize(version:, legal_name: nil, ein: nil, tax_payer_type: nil, filing_form: nil, taxable_as_scorp: nil, ssa_employer_pin: nil)
           @version = version
           @legal_name = legal_name
           @ein = ein
           @tax_payer_type = tax_payer_type
           @filing_form = filing_form
           @taxable_as_scorp = taxable_as_scorp
+          @ssa_employer_pin = ssa_employer_pin
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -58,6 +61,7 @@ module GustoEmbedded
           return false unless @tax_payer_type == other.tax_payer_type
           return false unless @filing_form == other.filing_form
           return false unless @taxable_as_scorp == other.taxable_as_scorp
+          return false unless @ssa_employer_pin == other.ssa_employer_pin
           true
         end
       end
