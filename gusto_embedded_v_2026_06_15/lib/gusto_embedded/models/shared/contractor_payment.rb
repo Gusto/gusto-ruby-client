@@ -14,8 +14,6 @@ module GustoEmbedded
 
         # The unique identifier of the contractor payment in Gusto.
         field :uuid, ::String, { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('uuid'), required: true } }
-        # The UUID of the contractor.
-        field :contractor_uuid, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('contractor_uuid') } }
         # The bonus amount in the payment.
         field :bonus, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('bonus') } }
         # The payment date.
@@ -38,15 +36,16 @@ module GustoEmbedded
         field :wage_type, Crystalline::Nilable.new(Models::Shared::ContractorPaymentWageType), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('wage_type'), 'decoder': ::GustoEmbedded::Utils.enum_from_string(Models::Shared::ContractorPaymentWageType, true) } }
         # (hours * hourly_rate) + wage + bonus
         field :wage_total, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('wage_total') } }
+        # The UUID of the contractor.
+        field :contractor_uuid, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('contractor_uuid') } }
         # An optional invoice number associated with this contractor payment. This will be visible to the contractor on their paystub. Maximum 25 characters.
         field :invoice_number, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('invoice_number') } }
         # An optional note or memo for this contractor payment. This will be visible to the contractor on their paystub.
         field :memo, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('memo') } }
 
-        sig { params(uuid: ::String, contractor_uuid: T.nilable(::String), bonus: T.nilable(::String), date: T.nilable(::String), hours: T.nilable(::String), payment_method: T.nilable(Models::Shared::ContractorPaymentPaymentMethod), reimbursement: T.nilable(::String), status: T.nilable(Models::Shared::ContractorPaymentStatus), hourly_rate: T.nilable(::String), may_cancel: T.nilable(T::Boolean), wage: T.nilable(::String), wage_type: T.nilable(Models::Shared::ContractorPaymentWageType), wage_total: T.nilable(::String), invoice_number: T.nilable(::String), memo: T.nilable(::String)).void }
-        def initialize(uuid:, contractor_uuid: nil, bonus: nil, date: nil, hours: nil, payment_method: nil, reimbursement: nil, status: nil, hourly_rate: nil, may_cancel: nil, wage: nil, wage_type: nil, wage_total: nil, invoice_number: nil, memo: nil)
+        sig { params(uuid: ::String, bonus: T.nilable(::String), date: T.nilable(::String), hours: T.nilable(::String), payment_method: T.nilable(Models::Shared::ContractorPaymentPaymentMethod), reimbursement: T.nilable(::String), status: T.nilable(Models::Shared::ContractorPaymentStatus), hourly_rate: T.nilable(::String), may_cancel: T.nilable(T::Boolean), wage: T.nilable(::String), wage_type: T.nilable(Models::Shared::ContractorPaymentWageType), wage_total: T.nilable(::String), contractor_uuid: T.nilable(::String), invoice_number: T.nilable(::String), memo: T.nilable(::String)).void }
+        def initialize(uuid:, bonus: nil, date: nil, hours: nil, payment_method: nil, reimbursement: nil, status: nil, hourly_rate: nil, may_cancel: nil, wage: nil, wage_type: nil, wage_total: nil, contractor_uuid: nil, invoice_number: nil, memo: nil)
           @uuid = uuid
-          @contractor_uuid = contractor_uuid
           @bonus = bonus
           @date = date
           @hours = hours
@@ -58,6 +57,7 @@ module GustoEmbedded
           @wage = wage
           @wage_type = wage_type
           @wage_total = wage_total
+          @contractor_uuid = contractor_uuid
           @invoice_number = invoice_number
           @memo = memo
         end
@@ -66,7 +66,6 @@ module GustoEmbedded
         def ==(other)
           return false unless other.is_a? self.class
           return false unless @uuid == other.uuid
-          return false unless @contractor_uuid == other.contractor_uuid
           return false unless @bonus == other.bonus
           return false unless @date == other.date
           return false unless @hours == other.hours
@@ -78,6 +77,7 @@ module GustoEmbedded
           return false unless @wage == other.wage
           return false unless @wage_type == other.wage_type
           return false unless @wage_total == other.wage_total
+          return false unless @contractor_uuid == other.contractor_uuid
           return false unless @invoice_number == other.invoice_number
           return false unless @memo == other.memo
           true

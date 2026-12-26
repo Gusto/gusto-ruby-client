@@ -12,12 +12,6 @@ class GustoEmbedded::Models::Shared::ContractorPayment
   def uuid=(str_)
   end
 
-  def contractor_uuid
-  end
-
-  def contractor_uuid=(str_)
-  end
-
   def bonus
   end
 
@@ -82,5 +76,11 @@ class GustoEmbedded::Models::Shared::ContractorPayment
   end
 
   def wage_total=(str_)
+  end
+
+  def contractor_uuid
+  end
+
+  def contractor_uuid=(str_)
   end
 end

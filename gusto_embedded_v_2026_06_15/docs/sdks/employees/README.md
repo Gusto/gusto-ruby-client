@@ -48,9 +48,9 @@ end
 | Parameter                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                  |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `employee_id`                                                                                                                                                                                                                | *::String*                                                                                                                                                                                                                   | :heavy_check_mark:                                                                                                                                                                                                           | The UUID of the employee                                                                                                                                                                                                     |
+| `x_gusto_api_version`                                                                                                                                                                                                        | [T.nilable(Models::Operations::GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion)](../../models/operations/getv1employeesemployeeidcustomfieldsheaderxgustoapiversion.md)                                           | :heavy_minus_sign:                                                                                                                                                                                                           | Determines the date-based API version associated with your API call. If none is provided, your application's [minimum API version](https://docs.gusto.com/embedded-payroll/docs/api-versioning#minimum-api-version) is used. |
 | `page`                                                                                                                                                                                                                       | *T.nilable(::Integer)*                                                                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                                                                                           | The page that is requested. When unspecified, will load all objects unless endpoint forces pagination.                                                                                                                       |
 | `per`                                                                                                                                                                                                                        | *T.nilable(::Integer)*                                                                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                                                                                           | Number of objects per page. For majority of endpoints will default to 25                                                                                                                                                     |
-| `x_gusto_api_version`                                                                                                                                                                                                        | [T.nilable(Models::Operations::GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion)](../../models/operations/getv1employeesemployeeidcustomfieldsheaderxgustoapiversion.md)                                           | :heavy_minus_sign:                                                                                                                                                                                                           | Determines the date-based API version associated with your API call. If none is provided, your application's [minimum API version](https://docs.gusto.com/embedded-payroll/docs/api-versioning#minimum-api-version) is used. |
 
 ### Response
 
@@ -170,6 +170,8 @@ Get an employee.
 
 Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
 
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+
 scope: `employees:read`
 
 ### Example Usage
@@ -186,7 +188,7 @@ s = ::GustoEmbedded::Client.new(
 )
 res = s.employees.get(employee_id: '<id>', x_gusto_api_version: Models::Operations::GetV1EmployeesHeaderXGustoAPIVersion::TWO_THOUSAND_AND_TWENTY_SIX_MINUS_06_MINUS_15)
 
-unless res.employee.nil?
+unless res.employee_show.nil?
   # handle response
 end
 
@@ -214,6 +216,10 @@ end
 ## update
 
 Update an employee.
+
+Note: An employee-resource access token cannot change the SSN of an employee who has finished onboarding. A request with a different `ssn` returns 422 on `ssn` and saves nothing. Use a company-resource access token to change an onboarded employee's SSN.
+
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
 
 scope: `employees:write`
 
@@ -319,6 +325,8 @@ Get all of the employees, onboarding, active and terminated, for a given company
 
 Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
 
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+
 scope: `employees:read`
 
 ### Example Usage
@@ -366,6 +374,8 @@ end
 ## create
 
 Create an employee.
+
+        Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
 
 scope: `employees:manage`
 
@@ -599,6 +609,8 @@ end
 ## create_historical
 
 Create a historical employee, an employee that was previously dismissed from the company in the current year.
+
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
 
 scope: `employees:manage`
 

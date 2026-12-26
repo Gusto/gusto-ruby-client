@@ -26,17 +26,17 @@ module GustoEmbedded
         field :payment_unit, Crystalline::Nilable.new(Models::Shared::PaymentUnit), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('payment_unit'), 'decoder': ::GustoEmbedded::Utils.enum_from_string(Models::Shared::PaymentUnit, true) } }
         # The FLSA status for this compensation. Salaried ('Exempt') employees are paid a fixed salary every pay period. Salaried with overtime ('Salaried Nonexempt') employees are paid a fixed salary every pay period, and receive overtime pay when applicable. Hourly ('Nonexempt') employees are paid for the hours they work, and receive overtime pay when applicable. Commissioned employees ('Commission Only Exempt') earn wages based only on commission. Commissioned with overtime ('Commission Only Nonexempt') earn wages based on commission, and receive overtime pay when applicable. Owners ('Owner') are employees that own at least twenty percent of the company. 
         field :flsa_status, Crystalline::Nilable.new(Models::Shared::FlsaStatusType), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('flsa_status'), 'decoder': ::GustoEmbedded::Utils.enum_from_string(Models::Shared::FlsaStatusType, true) } }
-        # The job title for this compensation.
-        field :title, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('title') } }
         # The effective date for this compensation. For the first compensation, this defaults to the job's hire date.
         field :effective_date, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('effective_date') } }
         # Indicates if the compensation could be adjusted to minimum wage during payroll calculation.
         field :adjust_for_minimum_wage, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('adjust_for_minimum_wage') } }
         # The minimum wages associated with the compensation.
         field :minimum_wages, Crystalline::Nilable.new(Crystalline::Array.new(Models::Shared::MinimumWages)), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('minimum_wages') } }
+        # The job title for this compensation. Null when the job has no title.
+        field :title, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('title') } }
 
-        sig { params(uuid: ::String, version: T.nilable(::String), job_uuid: T.nilable(::String), employee_uuid: T.nilable(::String), rate: T.nilable(::String), payment_unit: T.nilable(Models::Shared::PaymentUnit), flsa_status: T.nilable(Models::Shared::FlsaStatusType), title: T.nilable(::String), effective_date: T.nilable(::String), adjust_for_minimum_wage: T.nilable(T::Boolean), minimum_wages: T.nilable(T::Array[Models::Shared::MinimumWages])).void }
-        def initialize(uuid:, version: nil, job_uuid: nil, employee_uuid: nil, rate: nil, payment_unit: nil, flsa_status: nil, title: nil, effective_date: nil, adjust_for_minimum_wage: nil, minimum_wages: nil)
+        sig { params(uuid: ::String, version: T.nilable(::String), job_uuid: T.nilable(::String), employee_uuid: T.nilable(::String), rate: T.nilable(::String), payment_unit: T.nilable(Models::Shared::PaymentUnit), flsa_status: T.nilable(Models::Shared::FlsaStatusType), effective_date: T.nilable(::String), adjust_for_minimum_wage: T.nilable(T::Boolean), minimum_wages: T.nilable(T::Array[Models::Shared::MinimumWages]), title: T.nilable(::String)).void }
+        def initialize(uuid:, version: nil, job_uuid: nil, employee_uuid: nil, rate: nil, payment_unit: nil, flsa_status: nil, effective_date: nil, adjust_for_minimum_wage: nil, minimum_wages: nil, title: nil)
           @uuid = uuid
           @version = version
           @job_uuid = job_uuid
@@ -44,10 +44,10 @@ module GustoEmbedded
           @rate = rate
           @payment_unit = payment_unit
           @flsa_status = flsa_status
-          @title = title
           @effective_date = effective_date
           @adjust_for_minimum_wage = adjust_for_minimum_wage
           @minimum_wages = minimum_wages
+          @title = title
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -60,10 +60,10 @@ module GustoEmbedded
           return false unless @rate == other.rate
           return false unless @payment_unit == other.payment_unit
           return false unless @flsa_status == other.flsa_status
-          return false unless @title == other.title
           return false unless @effective_date == other.effective_date
           return false unless @adjust_for_minimum_wage == other.adjust_for_minimum_wage
           return false unless @minimum_wages == other.minimum_wages
+          return false unless @title == other.title
           true
         end
       end

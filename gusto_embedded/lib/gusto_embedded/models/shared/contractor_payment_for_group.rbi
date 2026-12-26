@@ -10,8 +10,6 @@ end
 class GustoEmbedded::Models::Shared::ContractorPaymentForGroup
   def uuid(); end
   def uuid=(str_); end
-  def contractor_uuid(); end
-  def contractor_uuid=(str_); end
   def bonus(); end
   def bonus=(str_); end
   def hours(); end
@@ -32,4 +30,6 @@ class GustoEmbedded::Models::Shared::ContractorPaymentForGroup
   def wage_type=(str_); end
   def wage_total(); end
   def wage_total=(str_); end
+  def contractor_uuid(); end
+  def contractor_uuid=(str_); end
 end

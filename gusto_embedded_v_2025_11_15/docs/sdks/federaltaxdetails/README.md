@@ -84,7 +84,8 @@ res = s.federal_tax_details.update(company_id: '7b1d0df1-6403-4a06-8768-c1dd7d24
   ein: '123456789',
   tax_payer_type: Models::Shared::FederalTaxDetailsUpdateTaxPayerType::LLP,
   filing_form: Models::Shared::FederalTaxDetailsUpdateFilingForm::NINE_HUNDRED_AND_FORTY_FOUR,
-  taxable_as_scorp: false
+  taxable_as_scorp: false,
+  ssa_employer_pin: 'S-123456-7'
 ), x_gusto_api_version: Models::Operations::PutV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion::TWO_THOUSAND_AND_TWENTY_FIVE_MINUS_11_MINUS_15)
 
 unless res.federal_tax_details.nil?
@@ -109,6 +110,7 @@ end
 
 | Error Type                               | Status Code                              | Content Type                             |
 | ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| Models::Errors::ForbiddenErrorObject     | 403                                      | application/json                         |
 | Models::Errors::NotFoundErrorObject      | 404                                      | application/json                         |
 | Models::Errors::UnprocessableEntityError | 409, 422                                 | application/json                         |
 | Errors::APIError                         | 4XX, 5XX                                 | \*/\*                                    |

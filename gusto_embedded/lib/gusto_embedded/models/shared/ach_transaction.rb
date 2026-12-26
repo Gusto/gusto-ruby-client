@@ -37,12 +37,14 @@ module GustoEmbedded
         # The description of the ACH transaction. Can be used to identify the ACH transaction on the recipient's bank statement.
         field :description, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('description') } }
         # The type of recipient associated with the ACH transaction
-        field :recipient_type, Crystalline::Nilable.new(Models::Shared::AchTransactionRecipientType), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('recipient_type'), 'decoder': ::GustoEmbedded::Utils.enum_from_string(Models::Shared::AchTransactionRecipientType, true) } }
+        field :recipient_type, Crystalline::Nilable.new(Models::Shared::RecipientType), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('recipient_type'), 'decoder': ::GustoEmbedded::Utils.enum_from_string(Models::Shared::RecipientType, true) } }
         # The error code associated with the ACH transaction, if any. If there is no error on the ACH transaction, this field will be nil. See [this article](https://engineering.gusto.com/how-ach-works-a-developer-perspective-part-2/) for a complete list of ACH return codes.
         field :error_code, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('error_code') } }
+        # The ACH trace number of the transaction, which can be used to reconcile it against bank records.
+        field :ach_trace_identifier, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('ach_trace_identifier') } }
 
-        sig { params(uuid: ::String, company_uuid: T.nilable(::String), payment_event_type: T.nilable(Models::Shared::PaymentEventType), payment_event_uuid: T.nilable(::String), recipient_uuid: T.nilable(::String), transaction_type: T.nilable(::String), payment_status: T.nilable(Models::Shared::PaymentStatus), payment_direction: T.nilable(Models::Shared::PaymentDirection), payment_event_check_date: T.nilable(::String), payment_date: T.nilable(::String), amount: T.nilable(::String), description: T.nilable(::String), recipient_type: T.nilable(Models::Shared::AchTransactionRecipientType), error_code: T.nilable(::String)).void }
-        def initialize(uuid:, company_uuid: nil, payment_event_type: nil, payment_event_uuid: nil, recipient_uuid: nil, transaction_type: nil, payment_status: nil, payment_direction: nil, payment_event_check_date: nil, payment_date: nil, amount: nil, description: nil, recipient_type: nil, error_code: nil)
+        sig { params(uuid: ::String, company_uuid: T.nilable(::String), payment_event_type: T.nilable(Models::Shared::PaymentEventType), payment_event_uuid: T.nilable(::String), recipient_uuid: T.nilable(::String), transaction_type: T.nilable(::String), payment_status: T.nilable(Models::Shared::PaymentStatus), payment_direction: T.nilable(Models::Shared::PaymentDirection), payment_event_check_date: T.nilable(::String), payment_date: T.nilable(::String), amount: T.nilable(::String), description: T.nilable(::String), recipient_type: T.nilable(Models::Shared::RecipientType), error_code: T.nilable(::String), ach_trace_identifier: T.nilable(::String)).void }
+        def initialize(uuid:, company_uuid: nil, payment_event_type: nil, payment_event_uuid: nil, recipient_uuid: nil, transaction_type: nil, payment_status: nil, payment_direction: nil, payment_event_check_date: nil, payment_date: nil, amount: nil, description: nil, recipient_type: nil, error_code: nil, ach_trace_identifier: nil)
           @uuid = uuid
           @company_uuid = company_uuid
           @payment_event_type = payment_event_type
@@ -57,6 +59,7 @@ module GustoEmbedded
           @description = description
           @recipient_type = recipient_type
           @error_code = error_code
+          @ach_trace_identifier = ach_trace_identifier
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -76,6 +79,7 @@ module GustoEmbedded
           return false unless @description == other.description
           return false unless @recipient_type == other.recipient_type
           return false unless @error_code == other.error_code
+          return false unless @ach_trace_identifier == other.ach_trace_identifier
           true
         end
       end

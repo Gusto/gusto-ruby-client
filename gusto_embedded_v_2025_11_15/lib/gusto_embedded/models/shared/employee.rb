@@ -77,7 +77,7 @@ module GustoEmbedded
           Crystalline::Nilable.new(Crystalline::Array.new(Models::Shared::Termination)),
           {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("terminations")}}
         )
-
+        # The employee's garnishments, including child support. Only returned when the `garnishments:read` scope is included.
         field(
           :garnishments,
           Crystalline::Nilable.new(Crystalline::Array.new(Models::Shared::Garnishment)),

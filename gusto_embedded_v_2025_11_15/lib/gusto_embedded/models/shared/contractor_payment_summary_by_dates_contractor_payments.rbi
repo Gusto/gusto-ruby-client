@@ -6,12 +6,6 @@ class GustoEmbedded::Models::Shared::ContractorPaymentSummaryByDatesContractorPa
 end
 
 class GustoEmbedded::Models::Shared::ContractorPaymentSummaryByDatesContractorPayments
-  def contractor_uuid
-  end
-
-  def contractor_uuid=(str_)
-  end
-
   def check_date
   end
 
@@ -34,5 +28,11 @@ class GustoEmbedded::Models::Shared::ContractorPaymentSummaryByDatesContractorPa
   end
 
   def payments=(str_)
+  end
+
+  def contractor_uuid
+  end
+
+  def contractor_uuid=(str_)
   end
 end
