@@ -17,12 +17,6 @@ module GustoEmbedded
           ::String,
           {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("uuid"), required: true}}
         )
-        # The UUID of the contractor.
-        field(
-          :contractor_uuid,
-          Crystalline::Nilable.new(::String),
-          {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("contractor_uuid")}}
-        )
         # The bonus amount in the payment.
         field(
           :bonus,
@@ -107,11 +101,16 @@ module GustoEmbedded
           Crystalline::Nilable.new(::String),
           {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("wage_total")}}
         )
+        # The UUID of the contractor.
+        field(
+          :contractor_uuid,
+          Crystalline::Nilable.new(::String),
+          {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("contractor_uuid")}}
+        )
 
         sig {
           params(
             uuid: ::String,
-            contractor_uuid: T.nilable(::String),
             bonus: T.nilable(::String),
             date: T.nilable(::String),
             hours: T.nilable(::String),
@@ -122,13 +121,13 @@ module GustoEmbedded
             may_cancel: T.nilable(T::Boolean),
             wage: T.nilable(::String),
             wage_type: T.nilable(Models::Shared::ContractorPaymentWageType),
-            wage_total: T.nilable(::String)
+            wage_total: T.nilable(::String),
+            contractor_uuid: T.nilable(::String)
           )
             .void
         }
         def initialize(
           uuid:,
-          contractor_uuid: nil,
           bonus: nil,
           date: nil,
           hours: nil,
@@ -139,10 +138,10 @@ module GustoEmbedded
           may_cancel: nil,
           wage: nil,
           wage_type: nil,
-          wage_total: nil
+          wage_total: nil,
+          contractor_uuid: nil
         )
           @uuid = uuid
-          @contractor_uuid = contractor_uuid
           @bonus = bonus
           @date = date
           @hours = hours
@@ -154,13 +153,13 @@ module GustoEmbedded
           @wage = wage
           @wage_type = wage_type
           @wage_total = wage_total
+          @contractor_uuid = contractor_uuid
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
         def ==(other)
           return false unless other.is_a?(self.class)
           return false unless @uuid == other.uuid
-          return false unless @contractor_uuid == other.contractor_uuid
           return false unless @bonus == other.bonus
           return false unless @date == other.date
           return false unless @hours == other.hours
@@ -172,6 +171,7 @@ module GustoEmbedded
           return false unless @wage == other.wage
           return false unless @wage_type == other.wage_type
           return false unless @wage_total == other.wage_total
+          return false unless @contractor_uuid == other.contractor_uuid
           true
         end
       end

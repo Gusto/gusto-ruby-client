@@ -10,8 +10,6 @@ end
 class GustoEmbedded::Models::Shared::ContractorPayment
   def uuid(); end
   def uuid=(str_); end
-  def contractor_uuid(); end
-  def contractor_uuid=(str_); end
   def bonus(); end
   def bonus=(str_); end
   def date(); end
@@ -34,6 +32,8 @@ class GustoEmbedded::Models::Shared::ContractorPayment
   def wage_type=(str_); end
   def wage_total(); end
   def wage_total=(str_); end
+  def contractor_uuid(); end
+  def contractor_uuid=(str_); end
   def invoice_number(); end
   def invoice_number=(str_); end
   def memo(); end

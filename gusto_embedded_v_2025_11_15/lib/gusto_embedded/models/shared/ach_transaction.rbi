@@ -89,4 +89,10 @@ class GustoEmbedded::Models::Shared::AchTransaction
 
   def error_code=(str_)
   end
+
+  def ach_trace_identifier
+  end
+
+  def ach_trace_identifier=(str_)
+  end
 end

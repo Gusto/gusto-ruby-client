@@ -24,6 +24,12 @@ class GustoEmbedded::Models::Shared::JobsUpdateRequestBody
   def two_percent_shareholder=(str_)
   end
 
+  def treasury_tipped_occupation_codes
+  end
+
+  def treasury_tipped_occupation_codes=(str_)
+  end
+
   def title
   end
 

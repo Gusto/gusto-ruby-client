@@ -18,6 +18,8 @@ module GustoEmbedded
         field :hire_date, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('hire_date') } }
         # Whether the employee owns at least 2% of the company.
         field :two_percent_shareholder, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('two_percent_shareholder') } }
+        # U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code that takes effect on its effective date. An entry on a date that already has a code replaces that code. Existing entries on other dates are kept. All entries are written together, or none are. At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422 (dates before 2026-01-01 count as 2026-01-01).
+        field :treasury_tipped_occupation_codes, Crystalline::Nilable.new(Crystalline::Array.new(Models::Shared::JobsUpdateRequestBodyTreasuryTippedOccupationCodes)), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('treasury_tipped_occupation_codes') } }
         # The job title.
         field :title, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('title') } }
         # Whether this job is eligible for workers' compensation coverage in the state of Washington (WA).
@@ -25,11 +27,12 @@ module GustoEmbedded
         # The risk class code for workers' compensation in Washington state. Please visit [Washington state's Risk Class page](https://www.lni.wa.gov/insurance/rates-risk-classes/risk-classes-for-workers-compensation/risk-class-lookup#/) to learn more.
         field :state_wc_class_code, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('state_wc_class_code') } }
 
-        sig { params(version: ::String, hire_date: T.nilable(::String), two_percent_shareholder: T.nilable(T::Boolean), title: T.nilable(::String), state_wc_covered: T.nilable(T::Boolean), state_wc_class_code: T.nilable(::String)).void }
-        def initialize(version:, hire_date: nil, two_percent_shareholder: nil, title: nil, state_wc_covered: nil, state_wc_class_code: nil)
+        sig { params(version: ::String, hire_date: T.nilable(::String), two_percent_shareholder: T.nilable(T::Boolean), treasury_tipped_occupation_codes: T.nilable(T::Array[Models::Shared::JobsUpdateRequestBodyTreasuryTippedOccupationCodes]), title: T.nilable(::String), state_wc_covered: T.nilable(T::Boolean), state_wc_class_code: T.nilable(::String)).void }
+        def initialize(version:, hire_date: nil, two_percent_shareholder: nil, treasury_tipped_occupation_codes: nil, title: nil, state_wc_covered: nil, state_wc_class_code: nil)
           @version = version
           @hire_date = hire_date
           @two_percent_shareholder = two_percent_shareholder
+          @treasury_tipped_occupation_codes = treasury_tipped_occupation_codes
           @title = title
           @state_wc_covered = state_wc_covered
           @state_wc_class_code = state_wc_class_code
@@ -41,6 +44,7 @@ module GustoEmbedded
           return false unless @version == other.version
           return false unless @hire_date == other.hire_date
           return false unless @two_percent_shareholder == other.two_percent_shareholder
+          return false unless @treasury_tipped_occupation_codes == other.treasury_tipped_occupation_codes
           return false unless @title == other.title
           return false unless @state_wc_covered == other.state_wc_covered
           return false unless @state_wc_class_code == other.state_wc_class_code

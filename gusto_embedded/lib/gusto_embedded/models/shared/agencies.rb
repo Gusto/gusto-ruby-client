@@ -16,7 +16,7 @@ module GustoEmbedded
         field :state, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('state') } }
         # Name of state child support agency
         field :name, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('name') } }
-        # Specifies if remitting payment to the agency is required outside of Gusto. If true, Gusto includes garnishment amounts for this agency in payroll calculation, but does not debit for or remit payment to the agency automatically. As of September 2024, only garnishments for South Carolina Integrated Child Support Services require manual payment. 
+        # Specifies if remitting payment to the agency is required outside of Gusto. If true, Gusto includes garnishment amounts for this agency in payroll calculation, but does not debit for or remit payment to the agency automatically. Gusto remits South Carolina Integrated Child Support Services garnishments on payrolls with a check date on or after December 1, 2026. South Carolina garnishments on earlier check dates require manual payment. 
         field :manual_payment_required, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('manual_payment_required') } }
         # FIPS codes for state or county child support orders
         field :fips_codes, Crystalline::Nilable.new(Crystalline::Array.new(Models::Shared::FipsCodes)), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('fips_codes') } }

@@ -66,6 +66,12 @@ class GustoEmbedded::Models::Operations::GetV1CompaniesCompanyIdEmployeesRequest
   def terminated_today=(str_)
   end
 
+  def flsa_status
+  end
+
+  def flsa_status=(str_)
+  end
+
   def uuids
   end
 

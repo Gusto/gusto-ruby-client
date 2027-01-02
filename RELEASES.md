@@ -19,3 +19,13 @@ Based on:
 - [ruby v0.0.2] gusto_embedded_v_2025_11_15
 ### Releases
 - [Ruby Gems v0.0.2] https://rubygems.org/gems/gusto_embedded_client_v_2025_11_15/versions/0.0.2 - gusto_embedded_v_2025_11_15
+
+## 2027-01-02 00:24:56
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [ruby v0.3.2] gusto_embedded
+### Releases
+- [Ruby Gems v0.3.2] https://rubygems.org/gems/gusto_embedded_client/versions/0.3.2 - gusto_embedded

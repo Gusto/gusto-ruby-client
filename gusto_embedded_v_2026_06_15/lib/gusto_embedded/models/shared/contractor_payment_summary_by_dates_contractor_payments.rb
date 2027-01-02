@@ -12,8 +12,6 @@ module GustoEmbedded
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # The UUID of the contractor.
-        field :contractor_uuid, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('contractor_uuid') } }
         # The payment check date.
         field :check_date, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('check_date') } }
         # The total reimbursements for the contractor within a given time period.
@@ -22,24 +20,26 @@ module GustoEmbedded
         field :wage_total, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('wage_total') } }
         # The contractor's payments within a given time period.
         field :payments, Crystalline::Nilable.new(Crystalline::Array.new(Models::Shared::ContractorPayment)), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('payments') } }
+        # The UUID of the contractor.
+        field :contractor_uuid, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('contractor_uuid') } }
 
-        sig { params(contractor_uuid: T.nilable(::String), check_date: T.nilable(::String), reimbursement_total: T.nilable(::String), wage_total: T.nilable(::String), payments: T.nilable(T::Array[Models::Shared::ContractorPayment])).void }
-        def initialize(contractor_uuid: nil, check_date: nil, reimbursement_total: nil, wage_total: nil, payments: nil)
-          @contractor_uuid = contractor_uuid
+        sig { params(check_date: T.nilable(::String), reimbursement_total: T.nilable(::String), wage_total: T.nilable(::String), payments: T.nilable(T::Array[Models::Shared::ContractorPayment]), contractor_uuid: T.nilable(::String)).void }
+        def initialize(check_date: nil, reimbursement_total: nil, wage_total: nil, payments: nil, contractor_uuid: nil)
           @check_date = check_date
           @reimbursement_total = reimbursement_total
           @wage_total = wage_total
           @payments = payments
+          @contractor_uuid = contractor_uuid
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
         def ==(other)
           return false unless other.is_a? self.class
-          return false unless @contractor_uuid == other.contractor_uuid
           return false unless @check_date == other.check_date
           return false unless @reimbursement_total == other.reimbursement_total
           return false unless @wage_total == other.wage_total
           return false unless @payments == other.payments
+          return false unless @contractor_uuid == other.contractor_uuid
           true
         end
       end

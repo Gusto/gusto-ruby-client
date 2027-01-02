@@ -40,7 +40,9 @@ module GustoEmbedded
         # Include the requested attribute(s) in each employee response. Multiple options are comma separated.
         field(
           :include,
-          Crystalline::Nilable.new(Crystalline::Array.new(Models::Operations::Include)),
+          Crystalline::Nilable.new(
+            Crystalline::Array.new(Models::Operations::GetV1CompaniesCompanyIdEmployeesQueryParamInclude)
+          ),
           {'query_param': {'field_name': "include", 'style': "form", 'explode': false}}
         )
         # Filters employees by those who have completed onboarding
@@ -66,6 +68,12 @@ module GustoEmbedded
           :terminated_today,
           Crystalline::Nilable.new(Crystalline::Boolean.new),
           {'query_param': {'field_name': "terminated_today", 'style': "form", 'explode': true}}
+        )
+        # Filters employees whose current compensation has any of the given FLSA statuses. Send each value with the bracketed name (e.g. `flsa_status[]=Nonexempt&flsa_status[]=Salaried Nonexempt`). Requires `compensations:read` scope.
+        field(
+          :flsa_status,
+          Crystalline::Nilable.new(Crystalline::Array.new(Models::Operations::QueryParamFlsaStatus)),
+          {'query_param': {'field_name': "flsa_status", 'style': "form", 'explode': true}}
         )
         # Optional subset of employees to fetch.
         field(
@@ -99,11 +107,12 @@ module GustoEmbedded
             payroll_uuid: T.nilable(::String),
             search_term: T.nilable(::String),
             sort_by: T.nilable(::String),
-            include: T.nilable(T::Array[Models::Operations::Include]),
+            include: T.nilable(T::Array[Models::Operations::GetV1CompaniesCompanyIdEmployeesQueryParamInclude]),
             onboarded: T.nilable(T::Boolean),
             onboarded_active: T.nilable(T::Boolean),
             terminated: T.nilable(T::Boolean),
             terminated_today: T.nilable(T::Boolean),
+            flsa_status: T.nilable(T::Array[Models::Operations::QueryParamFlsaStatus]),
             uuids: T.nilable(T::Array[::String]),
             page: T.nilable(::Integer),
             per: T.nilable(::Integer),
@@ -122,6 +131,7 @@ module GustoEmbedded
           onboarded_active: nil,
           terminated: nil,
           terminated_today: nil,
+          flsa_status: nil,
           uuids: nil,
           page: nil,
           per: nil,
@@ -137,6 +147,7 @@ module GustoEmbedded
           @onboarded_active = onboarded_active
           @terminated = terminated
           @terminated_today = terminated_today
+          @flsa_status = flsa_status
           @uuids = uuids
           @page = page
           @per = per
@@ -156,6 +167,7 @@ module GustoEmbedded
           return false unless @onboarded_active == other.onboarded_active
           return false unless @terminated == other.terminated
           return false unless @terminated_today == other.terminated_today
+          return false unless @flsa_status == other.flsa_status
           return false unless @uuids == other.uuids
           return false unless @page == other.page
           return false unless @per == other.per

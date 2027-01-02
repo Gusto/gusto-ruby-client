@@ -41,4 +41,10 @@ class GustoEmbedded::Models::Shared::FederalTaxDetailsUpdate
 
   def taxable_as_scorp=(str_)
   end
+
+  def ssa_employer_pin
+  end
+
+  def ssa_employer_pin=(str_)
+  end
 end
