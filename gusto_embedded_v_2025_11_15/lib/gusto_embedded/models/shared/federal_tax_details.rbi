@@ -60,6 +60,18 @@ class GustoEmbedded::Models::Shared::FederalTaxDetails
   def deposit_schedule=(str_)
   end
 
+  def has_ssa_employer_pin
+  end
+
+  def has_ssa_employer_pin=(str_)
+  end
+
+  def ssa_employer_pin_collectable
+  end
+
+  def ssa_employer_pin_collectable=(str_)
+  end
+
   def tax_payer_type
   end
 

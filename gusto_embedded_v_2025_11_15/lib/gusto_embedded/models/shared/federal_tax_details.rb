@@ -77,6 +77,18 @@ module GustoEmbedded
           Crystalline::Nilable.new(::String),
           {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("deposit_schedule")}}
         )
+        # Whether the company has an SSA Employer Signature PIN on file. The PIN itself is never returned.
+        field(
+          :has_ssa_employer_pin,
+          Crystalline::Nilable.new(Crystalline::Boolean.new),
+          {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("has_ssa_employer_pin")}}
+        )
+        # Whether the company can currently provide an SSA Employer Signature PIN. When false, PUT requests that include ssa_employer_pin are rejected.
+        field(
+          :ssa_employer_pin_collectable,
+          Crystalline::Nilable.new(Crystalline::Boolean.new),
+          {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("ssa_employer_pin_collectable")}}
+        )
         # What type of tax entity the company is. One of:
         # - C-Corporation
         # - S-Corporation
@@ -112,6 +124,8 @@ module GustoEmbedded
             legal_name: T.nilable(::String),
             effective_date: T.nilable(::String),
             deposit_schedule: T.nilable(::String),
+            has_ssa_employer_pin: T.nilable(T::Boolean),
+            ssa_employer_pin_collectable: T.nilable(T::Boolean),
             tax_payer_type: T.nilable(Models::Shared::TaxPayerType)
           )
             .void
@@ -126,6 +140,8 @@ module GustoEmbedded
           legal_name: nil,
           effective_date: nil,
           deposit_schedule: nil,
+          has_ssa_employer_pin: nil,
+          ssa_employer_pin_collectable: nil,
           tax_payer_type: nil
         )
           @version = version
@@ -137,6 +153,8 @@ module GustoEmbedded
           @legal_name = legal_name
           @effective_date = effective_date
           @deposit_schedule = deposit_schedule
+          @has_ssa_employer_pin = has_ssa_employer_pin
+          @ssa_employer_pin_collectable = ssa_employer_pin_collectable
           @tax_payer_type = tax_payer_type
         end
 
@@ -152,6 +170,8 @@ module GustoEmbedded
           return false unless @legal_name == other.legal_name
           return false unless @effective_date == other.effective_date
           return false unless @deposit_schedule == other.deposit_schedule
+          return false unless @has_ssa_employer_pin == other.has_ssa_employer_pin
+          return false unless @ssa_employer_pin_collectable == other.ssa_employer_pin_collectable
           return false unless @tax_payer_type == other.tax_payer_type
           true
         end

@@ -37,6 +37,10 @@ module GustoEmbedded
         #   - Semiweekly
         #   - Monthly
         field :deposit_schedule, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('deposit_schedule') } }
+        # Whether the company has an SSA Employer Signature PIN on file. The PIN itself is never returned.
+        field :has_ssa_employer_pin, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('has_ssa_employer_pin') } }
+        # Whether the company can currently provide an SSA Employer Signature PIN. When false, PUT requests that include ssa_employer_pin are rejected.
+        field :ssa_employer_pin_collectable, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('ssa_employer_pin_collectable') } }
         # What type of tax entity the company is. One of:
         # - C-Corporation
         # - S-Corporation
@@ -52,8 +56,8 @@ module GustoEmbedded
         # - Non-Profit
         field :tax_payer_type, Crystalline::Nilable.new(Models::Shared::TaxPayerType), { 'format_json': { 'letter_case': ::GustoEmbedded::Utils.field_name('tax_payer_type'), 'decoder': ::GustoEmbedded::Utils.enum_from_string(Models::Shared::TaxPayerType, true) } }
 
-        sig { params(version: T.nilable(::String), taxable_as_scorp: T.nilable(T::Boolean), filing_form: T.nilable(Models::Shared::FilingForm), has_ein: T.nilable(T::Boolean), ein_verified: T.nilable(T::Boolean), ein_verification: T.nilable(Models::Shared::EinVerification), legal_name: T.nilable(::String), effective_date: T.nilable(::String), deposit_schedule: T.nilable(::String), tax_payer_type: T.nilable(Models::Shared::TaxPayerType)).void }
-        def initialize(version: nil, taxable_as_scorp: nil, filing_form: nil, has_ein: nil, ein_verified: nil, ein_verification: nil, legal_name: nil, effective_date: nil, deposit_schedule: nil, tax_payer_type: nil)
+        sig { params(version: T.nilable(::String), taxable_as_scorp: T.nilable(T::Boolean), filing_form: T.nilable(Models::Shared::FilingForm), has_ein: T.nilable(T::Boolean), ein_verified: T.nilable(T::Boolean), ein_verification: T.nilable(Models::Shared::EinVerification), legal_name: T.nilable(::String), effective_date: T.nilable(::String), deposit_schedule: T.nilable(::String), has_ssa_employer_pin: T.nilable(T::Boolean), ssa_employer_pin_collectable: T.nilable(T::Boolean), tax_payer_type: T.nilable(Models::Shared::TaxPayerType)).void }
+        def initialize(version: nil, taxable_as_scorp: nil, filing_form: nil, has_ein: nil, ein_verified: nil, ein_verification: nil, legal_name: nil, effective_date: nil, deposit_schedule: nil, has_ssa_employer_pin: nil, ssa_employer_pin_collectable: nil, tax_payer_type: nil)
           @version = version
           @taxable_as_scorp = taxable_as_scorp
           @filing_form = filing_form
@@ -63,6 +67,8 @@ module GustoEmbedded
           @legal_name = legal_name
           @effective_date = effective_date
           @deposit_schedule = deposit_schedule
+          @has_ssa_employer_pin = has_ssa_employer_pin
+          @ssa_employer_pin_collectable = ssa_employer_pin_collectable
           @tax_payer_type = tax_payer_type
         end
 
@@ -78,6 +84,8 @@ module GustoEmbedded
           return false unless @legal_name == other.legal_name
           return false unless @effective_date == other.effective_date
           return false unless @deposit_schedule == other.deposit_schedule
+          return false unless @has_ssa_employer_pin == other.has_ssa_employer_pin
+          return false unless @ssa_employer_pin_collectable == other.ssa_employer_pin_collectable
           return false unless @tax_payer_type == other.tax_payer_type
           true
         end

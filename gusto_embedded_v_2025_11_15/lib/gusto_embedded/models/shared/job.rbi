@@ -42,16 +42,16 @@ class GustoEmbedded::Models::Shared::Job
   def rate=(str_)
   end
 
-  def current_compensation_uuid
-  end
-
-  def current_compensation_uuid=(str_)
-  end
-
   def two_percent_shareholder
   end
 
   def two_percent_shareholder=(str_)
+  end
+
+  def treasury_tipped_occupation_codes
+  end
+
+  def treasury_tipped_occupation_codes=(str_)
   end
 
   def compensations
@@ -76,6 +76,12 @@ class GustoEmbedded::Models::Shared::Job
   end
 
   def payment_unit=(str_)
+  end
+
+  def current_compensation_uuid
+  end
+
+  def current_compensation_uuid=(str_)
   end
 
   def state_wc_covered

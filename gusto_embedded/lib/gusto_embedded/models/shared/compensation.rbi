@@ -22,12 +22,12 @@ class GustoEmbedded::Models::Shared::Compensation
   def payment_unit=(str_); end
   def flsa_status(); end
   def flsa_status=(str_); end
-  def title(); end
-  def title=(str_); end
   def effective_date(); end
   def effective_date=(str_); end
   def adjust_for_minimum_wage(); end
   def adjust_for_minimum_wage=(str_); end
   def minimum_wages(); end
   def minimum_wages=(str_); end
+  def title(); end
+  def title=(str_); end
 end

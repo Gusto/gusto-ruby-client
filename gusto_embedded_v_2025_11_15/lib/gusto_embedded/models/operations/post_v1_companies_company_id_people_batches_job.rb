@@ -11,12 +11,6 @@ module GustoEmbedded
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # Job title
-        field(
-          :title,
-          ::String,
-          {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("title"), required: true}}
-        )
         # The date when the employee was hired or rehired for the job.
         field(
           :hire_date,
@@ -28,6 +22,12 @@ module GustoEmbedded
               'decoder': ::GustoEmbedded::Utils.date_from_iso_format(false)
             }
           }
+        )
+        # Job title
+        field(
+          :title,
+          Crystalline::Nilable.new(::String),
+          {'format_json': {'letter_case': ::GustoEmbedded::Utils.field_name("title")}}
         )
         # Whether the employee owns at least 2% of the company. Can only be `true` for S-Corp companies.
         field(
@@ -50,8 +50,8 @@ module GustoEmbedded
 
         sig {
           params(
-            title: ::String,
             hire_date: ::Date,
+            title: T.nilable(::String),
             two_percent_shareholder: T.nilable(T::Boolean),
             state_wc_covered: T.nilable(T::Boolean),
             state_wc_class_code: T.nilable(::String)
@@ -59,14 +59,14 @@ module GustoEmbedded
             .void
         }
         def initialize(
-          title:,
           hire_date:,
+          title: nil,
           two_percent_shareholder: nil,
           state_wc_covered: nil,
           state_wc_class_code: nil
         )
-          @title = title
           @hire_date = hire_date
+          @title = title
           @two_percent_shareholder = two_percent_shareholder
           @state_wc_covered = state_wc_covered
           @state_wc_class_code = state_wc_class_code
@@ -75,8 +75,8 @@ module GustoEmbedded
         sig { params(other: T.untyped).returns(T::Boolean) }
         def ==(other)
           return false unless other.is_a?(self.class)
-          return false unless @title == other.title
           return false unless @hire_date == other.hire_date
+          return false unless @title == other.title
           return false unless @two_percent_shareholder == other.two_percent_shareholder
           return false unless @state_wc_covered == other.state_wc_covered
           return false unless @state_wc_class_code == other.state_wc_class_code
